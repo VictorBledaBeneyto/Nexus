@@ -153,11 +153,11 @@ Abrir **http://localhost:3001** → registrar cuenta → crear workspace → cha
 
 | Variable | Requerida | Default | Descripción |
 |----------|-----------|---------|-------------|
-| `DATABASE_URL` | ✅ | — | DSN PostgreSQL, ej. `postgres://user:pass@host/db?sslmode=disable` |
-| `REDIS_URL` | ✅ | — | URL Redis, ej. `redis://localhost:6379` |
-| `JWT_SECRET_KEY` | ✅ | — | Clave HMAC para firmar JWT — mín. 32 bytes aleatorios en prod |
-| `STORAGE_BUCKET` | ✅ | — | Nombre del bucket S3-compatible para adjuntos |
-| `STORAGE_ENDPOINT` | ✅ | — | Endpoint S3, ej. `http://localhost:9000` |
+| `DATABASE_URL` | Si | — | DSN PostgreSQL, ej. `postgres://user:pass@host/db?sslmode=disable` |
+| `REDIS_URL` | Si | — | URL Redis, ej. `redis://localhost:6379` |
+| `JWT_SECRET_KEY` | Si | — | Clave HMAC para firmar JWT — mín. 32 bytes aleatorios en prod |
+| `STORAGE_BUCKET` | Si | — | Nombre del bucket S3-compatible para adjuntos |
+| `STORAGE_ENDPOINT` | Si | — | Endpoint S3, ej. `http://localhost:9000` |
 | `SERVER_PORT` | | `8080` | Puerto de escucha HTTP/WebSocket |
 | `LOG_LEVEL` | | `info` | `debug` (pretty), `info`, `warn`, `error` |
 | `OTLP_ENDPOINT` | | `localhost:4317` | OTLP gRPC para trazas Jaeger |
