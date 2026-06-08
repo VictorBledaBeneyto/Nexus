@@ -1,4 +1,4 @@
-# pulsar
+# Nexus
 
 Plataforma de mensajería en tiempo real de nivel producción — workspaces, canales, hilos, reacciones, presencia e indicadores de escritura.
 
@@ -10,7 +10,7 @@ Plataforma de mensajería en tiempo real de nivel producción — workspaces, ca
 
 ```
                          ┌──────────────────────────────────────┐
-                         │           pulsar-server (Go)          │
+                         │           nexus-server (Go)          │
   Browser  ──HTTP──▶     │                                       │
   (React)  ──WS───▶      │  chi Router ──▶ Hub (goroutine)       │
                          │                   │                   │
@@ -29,7 +29,7 @@ Plataforma de mensajería en tiempo real de nivel producción — workspaces, ca
                               └──────────┘  └──────┬──────────┘
                                                    │
                          ┌─────────────────────────▼───────────┐
-                         │      pulsar-server (réplica)         │
+                         │      nexus-server (réplica)         │
                          │   Redis subscriber ──▶ Hub ──▶ WS   │
                          └─────────────────────────────────────┘
 ```
@@ -50,7 +50,7 @@ Plataforma de mensajería en tiempo real de nivel producción — workspaces, ca
 ## Estructura del proyecto
 
 ```
-pulsar/
+nexus/
 ├── cmd/
 │   ├── server/          Entrypoint HTTP + WebSocket
 │   ├── migrate/         CLI de migraciones
@@ -114,7 +114,7 @@ pulsar/
 
 ```bash
 git clone <repo-url>
-cd pulsar
+cd nexus
 
 # Dependencias Go
 go mod download && go mod tidy
@@ -186,7 +186,7 @@ Todas las respuestas usan este envelope:
 | Método | Ruta | Descripción |
 |--------|------|-------------|
 | `POST` | `/api/v1/auth/register` | Registrar nueva cuenta |
-| `POST` | `/api/v1/auth/login` | Login → access token (15 min) + refresh token (7 días) |
+| `POST` | `/api/v1/auth/login` | Login → access token (24 h) + refresh token (30 días) |
 | `POST` | `/api/v1/auth/refresh` | Nuevo access token con refresh token |
 | `POST` | `/api/v1/auth/logout` | Cerrar sesión |
 
@@ -314,7 +314,7 @@ http://localhost:3001
 - Panel lateral de hilos — responder sin salir del canal
 - Reacciones emoji con añadir / quitar desde toolbar hover
 - Editar mensaje propio con indicador `(edited)`
-- Búsqueda full-text con `Cmd/Ctrl+K`
+- Búsqueda full-text con `Cmd/Ctrl+K` — al pulsar un resultado salta directamente al mensaje y lo resalta
 - Avatar con iniciales y color determinista por nombre
 - Reconexión automática con backoff exponencial (hasta 8 intentos)
 - Sesión persistida en localStorage (Zustand persist)
@@ -389,6 +389,7 @@ DATABASE_URL=... go run ./cmd/migrate version
 |-----------|-------------|
 | `001_init` | Schema completo: users, workspaces, channels, messages, reactions, attachments |
 | `002_full_text_search` | Columna `tsvector` generada + índice GIN |
+| `003_search_simple_config` | Cambia la configuración FTS de `english` a `simple` para soporte multiidioma |
 
 ---
 
