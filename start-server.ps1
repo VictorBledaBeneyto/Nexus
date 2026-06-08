@@ -1,0 +1,11 @@
+﻿$env:SERVER_PORT="8090"
+$env:DATABASE_URL="postgres://pulsar:pulsar_dev@localhost:15432/pulsar?sslmode=disable"
+$env:REDIS_URL="redis://localhost:6380"
+$env:JWT_SECRET_KEY="dev-secret-32-chars-long-for-hmac"
+$env:STORAGE_BUCKET="pulsar-attachments"
+$env:STORAGE_ENDPOINT="http://localhost:9000"
+$env:OTLP_ENDPOINT="localhost:4317"
+$env:LOG_LEVEL="info"
+$env:CORS_ORIGINS="*"
+Set-Location "C:\Users\vicbl\OneDrive\Escritorio\Mensaje Tiempo Real\pulsar"
+go run ./cmd/server

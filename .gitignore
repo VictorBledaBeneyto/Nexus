@@ -1,0 +1,26 @@
+# Binaries
+server.exe
+*.exe
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Go build cache
+/tmp/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/

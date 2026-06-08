@@ -1,0 +1,161 @@
+syntax = "proto3";
+
+package pulsar;
+
+option go_package = "github.com/vicbl/pulsar/pkg/proto";
+
+// ─── Client → Server ────────────────────────────────────────────────────────
+
+message ClientMessage {
+  string trace_id = 1;
+  oneof payload {
+    SendMessage      send_message      = 10;
+    EditMessage      edit_message      = 11;
+    DeleteMessage    delete_message    = 12;
+    AddReaction      add_reaction      = 13;
+    RemoveReaction   remove_reaction   = 14;
+    TypingStart      typing_start      = 15;
+    TypingStop       typing_stop       = 16;
+    MarkRead         mark_read         = 17;
+    JoinChannel      join_channel      = 18;
+    LeaveChannel     leave_channel     = 19;
+  }
+}
+
+message SendMessage {
+  string channel_id        = 1;
+  string content           = 2;
+  string thread_parent_id  = 3;
+  repeated string attachment_ids = 4;
+}
+
+message EditMessage {
+  string message_id = 1;
+  string content    = 2;
+}
+
+message DeleteMessage {
+  string message_id = 1;
+}
+
+message AddReaction {
+  string message_id = 1;
+  string emoji      = 2;
+}
+
+message RemoveReaction {
+  string message_id = 1;
+  string emoji      = 2;
+}
+
+message TypingStart {
+  string channel_id = 1;
+}
+
+message TypingStop {
+  string channel_id = 1;
+}
+
+message MarkRead {
+  string channel_id  = 1;
+  string message_id  = 2;
+}
+
+message JoinChannel {
+  string channel_id = 1;
+}
+
+message LeaveChannel {
+  string channel_id = 1;
+}
+
+// ─── Server → Client ────────────────────────────────────────────────────────
+
+message ServerMessage {
+  string trace_id = 1;
+  oneof payload {
+    MessagePayload   message_created  = 10;
+    MessagePayload   message_edited   = 11;
+    DeletedMessage   message_deleted  = 12;
+    ReactionEvent    reaction_added   = 13;
+    ReactionEvent    reaction_removed = 14;
+    TypingIndicator  typing_indicator = 15;
+    PresenceUpdate   presence_update  = 16;
+    ChannelJoined    channel_joined   = 17;
+    ErrorPayload     error            = 18;
+    AckPayload       ack              = 19;
+  }
+}
+
+message MessagePayload {
+  string id               = 1;
+  string channel_id       = 2;
+  string user_id          = 3;
+  string content          = 4;
+  repeated Attachment attachments    = 5;
+  repeated Reaction   reactions      = 6;
+  string thread_parent_id = 7;
+  string edited_at        = 8;
+  int64  created_at       = 9;
+}
+
+message DeletedMessage {
+  string message_id  = 1;
+  string channel_id  = 2;
+  string deleted_by  = 3;
+}
+
+message ReactionEvent {
+  string message_id = 1;
+  string channel_id = 2;
+  string user_id    = 3;
+  string emoji      = 4;
+}
+
+message TypingIndicator {
+  string user_id    = 1;
+  string channel_id = 2;
+  bool   is_typing  = 3;
+}
+
+message PresenceUpdate {
+  string user_id      = 1;
+  string workspace_id = 2;
+  PresenceStatus status = 3;
+}
+
+enum PresenceStatus {
+  PRESENCE_STATUS_UNSPECIFIED = 0;
+  PRESENCE_STATUS_ONLINE      = 1;
+  PRESENCE_STATUS_OFFLINE     = 2;
+  PRESENCE_STATUS_AWAY        = 3;
+}
+
+message ChannelJoined {
+  string channel_id   = 1;
+  string channel_name = 2;
+}
+
+message ErrorPayload {
+  string code    = 1;
+  string message = 2;
+}
+
+message AckPayload {
+  string message_id = 1;
+  int64  timestamp  = 2;
+}
+
+message Attachment {
+  string id           = 1;
+  string filename     = 2;
+  string content_type = 3;
+  int64  size_bytes   = 4;
+  string url          = 5;
+}
+
+message Reaction {
+  string emoji   = 1;
+  int32  count   = 2;
+  repeated string user_ids = 3;
+}
